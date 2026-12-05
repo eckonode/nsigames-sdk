@@ -1,0 +1,30 @@
+{
+  "name": "@nsigames/sdk",
+  "version": "1.0.0",
+  "description": "Public SDK types, manifest schemas, AI Creator Skill, and starter templates for NSI Games.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://nsigames.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eckonode/nsigames-sdk.git"
+  },
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts"
+    }
+  },
+  "scripts": {
+    "test": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "nsigames",
+    "gamedev",
+    "modding",
+    "threejs",
+    "canvas2d",
+    "mcp",
+    "web-games"
+  ]
+}

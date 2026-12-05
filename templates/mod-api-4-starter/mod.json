@@ -1,0 +1,32 @@
+{
+  "modApi": 4,
+  "id": "nitro-gates",
+  "name": "Nitro Gates",
+  "version": "1.0.0",
+  "author": "NSI Games",
+  "description": "Asset-free procedural modApi 4 starter with lights, particles, zones, and audio synth.",
+  "game": "pulse-runner",
+  "gameVersions": ">=1.0.0 <2.0.0",
+  "capabilities": ["props", "audio", "zone"],
+  "tags": ["procedural", "starter", "neon"],
+  "changelog": "Initial modApi 4 starter template.",
+  "script": "rules.ts",
+  "license": {
+    "preset": "open-attribution",
+    "permissions": {
+      "attributionRequired": true,
+      "allowRedistribution": true,
+      "allowModification": true,
+      "allowAssetReuse": true,
+      "allowCommercialUse": false,
+      "allowConversion": true,
+      "shareAlike": false
+    }
+  },
+  "attribution": {
+    "gameId": "pulse-runner",
+    "gameTitle": "Pulse Runner",
+    "gameCreator": "NSI Games",
+    "modAuthor": "NSI Games"
+  }
+}

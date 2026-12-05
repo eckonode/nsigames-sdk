@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nsigames.com/schemas/game-manifest.schema.json",
+  "title": "NSI Games Manifest",
+  "type": "object",
+  "required": [
+    "alamr",
+    "id",
+    "title",
+    "version",
+    "ageRating",
+    "orientation",
+    "touch",
+    "offline",
+    "payments",
+    "dataStoreId"
+  ],
+  "properties": {
+    "alamr": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "summary": { "type": "string", "maxLength": 180 },
+    "description": { "type": "string", "maxLength": 4000 },
+    "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "genre": { "type": "string", "maxLength": 40 },
+    "ageRating": { "enum": ["4+", "9+", "12+"] },
+    "orientation": { "enum": ["portrait", "landscape", "any"] },
+    "touch": { "type": "boolean" },
+    "keyboard": { "type": "boolean" },
+    "gamepad": { "type": "boolean" },
+    "offline": { "type": "boolean" },
+    "payments": { "const": false },
+    "allowOrigins": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^https://" }
+    },
+    "dataStoreId": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+    },
+    "tipUrl": { "type": "string", "pattern": "^https://" },
+    "sdk": {
+      "type": "array",
+      "items": { "enum": ["saves", "achievements", "mods", "entitlements"] }
+    },
+    "mods": {
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "tier": { "enum": ["none", "data-only", "cosmetic", "full-gameplay"] },
+        "offlineModding": { "type": "boolean" },
+        "attributionRequired": { "const": true },
+        "defaultModLicense": {
+          "enum": ["open-attribution", "open-commercial", "share-alike", "modifications-only", "parlor-closed", "custom"]
+        },
+        "engine": {
+          "enum": ["threejs", "canvas2d", "webgl", "babylonjs", "phaser", "pixijs", "playcanvas", "godot", "web"]
+        },
+        "hooks": { "type": "array", "items": { "type": "string" } },
+        "replaceable": { "type": "array", "items": { "type": "string" } },
+        "allowedCapabilities": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

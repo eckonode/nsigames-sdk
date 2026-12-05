@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Runner</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="stage">
+    <header class="hud">
+      <span>Score: <strong id="score">0</strong></span>
+      <span>Best: <strong id="best">0</strong></span>
+    </header>
+    <canvas id="canvas" width="800" height="450" aria-label="Pulse Runner game canvas"></canvas>
+    <p class="hint">Use Arrow keys, W/S, or touch/drag vertically to dodge barriers and collect cores.</p>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>

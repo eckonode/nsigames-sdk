@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nsigames.com/schemas/mod-api-4.schema.json",
+  "title": "NSI Games modApi 4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "modApi",
+    "id",
+    "name",
+    "version",
+    "author",
+    "description",
+    "game",
+    "gameVersions",
+    "script"
+  ],
+  "properties": {
+    "modApi": { "const": 4 },
+    "id": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "game": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "gameVersions": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "script": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-z0-9][a-z0-9_-]*\\.(?:js|mjs|ts)$" },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+    },
+    "changelog": { "type": "string", "maxLength": 280 },
+    "assets": {
+      "type": "object",
+      "maxProperties": 16,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "pattern": "^[a-z0-9][a-z0-9_./-]*\\.(?:png|webp|ogg|wav|glb)$"
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset", "permissions"],
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": ["open-attribution", "open-commercial", "share-alike", "modifications-only", "parlor-closed", "custom"]
+        },
+        "notes": { "type": "string", "maxLength": 280 },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributionRequired",
+            "allowRedistribution",
+            "allowModification",
+            "allowAssetReuse",
+            "allowCommercialUse",
+            "allowConversion",
+            "shareAlike"
+          ],
+          "properties": {
+            "attributionRequired": { "const": true },
+            "allowRedistribution": { "type": "boolean" },
+            "allowModification": { "type": "boolean" },
+            "allowAssetReuse": { "type": "boolean" },
+            "allowCommercialUse": { "type": "boolean" },
+            "allowConversion": { "type": "boolean" },
+            "shareAlike": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gameId", "gameTitle", "gameCreator", "modAuthor"],
+      "properties": {
+        "gameId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "gameTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "gameCreator": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "modAuthor": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "basedOn": { "type": "string", "maxLength": 80 }
+      }
+    }
+  }
+}

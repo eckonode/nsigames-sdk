@@ -1,0 +1,48 @@
+{
+  "alamr": 1,
+  "id": "pulse-runner",
+  "title": "Pulse Runner",
+  "version": "1.0.0",
+  "summary": "Minimal Canvas 2D arcade starter wired to NSI Games saves, achievements, and modApi 4 hooks.",
+  "description": "Steer the pulse orb, collect Nitro cores, and dodge incoming barriers. Demonstrates zero-asset Canvas 2D gameplay with strict CSP compliance and modApi 4 extensibility.",
+  "creatorName": "NSI Games",
+  "genre": "Arcade",
+  "ageRating": "4+",
+  "orientation": "landscape",
+  "touch": true,
+  "keyboard": true,
+  "gamepad": false,
+  "offline": true,
+  "payments": false,
+  "allowOrigins": [],
+  "dataStoreId": "pulse-runner",
+  "tags": ["arcade", "2d", "procedural", "starter"],
+  "sdk": ["saves", "achievements", "mods"],
+  "mods": {
+    "enabled": true,
+    "tier": "full-gameplay",
+    "offlineModding": true,
+    "attributionRequired": true,
+    "defaultModLicense": "open-attribution",
+    "engine": "canvas2d",
+    "hooks": ["onTick", "onScore"],
+    "replaceable": ["palette", "rules"],
+    "allowedCapabilities": ["props", "audio", "zone", "draw2d"],
+    "tunables": {
+      "speed": {
+        "type": "number",
+        "min": 0.5,
+        "max": 3,
+        "default": 1,
+        "description": "Base obstacle scroll multiplier"
+      }
+    }
+  },
+  "achievements": [
+    {
+      "slug": "first-ten",
+      "title": "First Spark",
+      "description": "Score 10 points in a single Pulse Runner run."
+    }
+  ]
+}

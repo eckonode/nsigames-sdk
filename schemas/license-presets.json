@@ -1,0 +1,88 @@
+{
+  "presets": [
+    {
+      "preset": "open-attribution",
+      "label": "Open (Attribution Required)",
+      "summary": "Others may modify, reuse procedural assets, convert, and redistribute with attribution (non-commercial).",
+      "permissions": {
+        "attributionRequired": true,
+        "allowRedistribution": true,
+        "allowModification": true,
+        "allowAssetReuse": true,
+        "allowCommercialUse": false,
+        "allowConversion": true,
+        "shareAlike": false
+      }
+    },
+    {
+      "preset": "open-commercial",
+      "label": "Open + Commercial (MIT-like)",
+      "summary": "Modification, asset reuse, redistribution, conversion, and commercial use allowed with full attribution.",
+      "permissions": {
+        "attributionRequired": true,
+        "allowRedistribution": true,
+        "allowModification": true,
+        "allowAssetReuse": true,
+        "allowCommercialUse": true,
+        "allowConversion": true,
+        "shareAlike": false
+      }
+    },
+    {
+      "preset": "share-alike",
+      "label": "Share-Alike (Copyleft)",
+      "summary": "Derivatives and procedural reuse allowed with attribution, provided derivatives keep this same license.",
+      "permissions": {
+        "attributionRequired": true,
+        "allowRedistribution": true,
+        "allowModification": true,
+        "allowAssetReuse": true,
+        "allowCommercialUse": false,
+        "allowConversion": true,
+        "shareAlike": true
+      }
+    },
+    {
+      "preset": "modifications-only",
+      "label": "Modifications Allowed (No Re-upload)",
+      "summary": "Others may modify or build patches locally with attribution, without re-uploading the original package.",
+      "permissions": {
+        "attributionRequired": true,
+        "allowRedistribution": false,
+        "allowModification": true,
+        "allowAssetReuse": false,
+        "allowCommercialUse": false,
+        "allowConversion": false,
+        "shareAlike": false
+      }
+    },
+    {
+      "preset": "parlor-closed",
+      "label": "All Rights Reserved (Closed)",
+      "summary": "Play and inspect in-client only; no redistribution, modification, asset reuse, or commercial use.",
+      "permissions": {
+        "attributionRequired": true,
+        "allowRedistribution": false,
+        "allowModification": false,
+        "allowAssetReuse": false,
+        "allowCommercialUse": false,
+        "allowConversion": false,
+        "shareAlike": false
+      }
+    },
+    {
+      "preset": "custom",
+      "label": "Custom Granular Permissions",
+      "summary": "Author chooses individual permission flags; attribution is always required.",
+      "permissions": {
+        "attributionRequired": true,
+        "allowRedistribution": false,
+        "allowModification": true,
+        "allowAssetReuse": false,
+        "allowCommercialUse": false,
+        "allowConversion": false,
+        "shareAlike": false
+      }
+    }
+  ]
+}

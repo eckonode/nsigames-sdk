@@ -1,0 +1,19 @@
+name: SDK Feature / RFC
+description: Propose a new modApi 4 capability, hook, or starter template
+title: "[RFC]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Capability or Hook
+      description: Describe the use case and why it fits the zero-network sandbox.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Sandbox & Security Considerations
+      description: How does this stay deterministic, bounded, and free of network/DOM escapes?
+    validations:
+      required: true
