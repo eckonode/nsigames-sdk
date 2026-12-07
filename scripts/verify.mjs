@@ -17,6 +17,8 @@ const TEXT_EXTENSIONS = new Set([
   ".yml",
   ".yaml",
   ".txt",
+  ".ps1",
+  ".sh",
 ]);
 
 const SANITARY_RULES = [
@@ -131,6 +133,12 @@ for (const rel of ["templates/canvas2d-starter/game.js", "templates/mod-api-4-st
 const html = readFileSync(path.join(root, "templates/canvas2d-starter/index.html"), "utf8");
 if (/<script[^>]*>[^<]+<\/script>/i.test(html) || /\sonclick=/i.test(html)) {
   errors.push("templates/canvas2d-starter/index.html: inline script or event handler violates CSP");
+}
+
+const primarySkill = readFileSync(path.join(root, "skill/SKILL.md"), "utf8");
+const packagedSkill = readFileSync(path.join(root, "skills/nsigames-creator/SKILL.md"), "utf8");
+if (primarySkill !== packagedSkill) {
+  errors.push("skills/nsigames-creator/SKILL.md must match skill/SKILL.md byte-for-byte");
 }
 
 if (errors.length > 0) {

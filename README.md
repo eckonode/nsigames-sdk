@@ -37,12 +37,20 @@ nsi validate ./templates/mod-api-4-starter
 nsi publish ./templates/mod-api-4-starter
 ```
 
-### 2. Build With AI Agents (MCP + `/skill.md`)
+### 2. Build With AI Agents (Skill Installer, MCP & `/skill.md`)
 
+- **Install Skill via Agent Skills CLI:** `npx skills add eckonode/nsigames-sdk`
+- **Install SDK + Skill Locally (Auditable Repo Script):**
+  ```powershell
+  git clone https://github.com/eckonode/nsigames-sdk.git
+  powershell -ExecutionPolicy Bypass -File .\nsigames-sdk\scripts\install.ps1
+  ```
+  *(macOS/Linux: `sh ./nsigames-sdk/scripts/install.sh` — installs SDK files to `~/.nsigames/sdk` and adds `nsigames-creator` to `~/.claude/skills`, `~/.agents/skills`, and detected Cursor/Antigravity skill folders.)*
 - **Creator Skill:** [`skill/SKILL.md`](./skill/SKILL.md) (raw GitHub: `https://raw.githubusercontent.com/eckonode/nsigames-sdk/main/skill/SKILL.md`, also on `https://nsigames.com/skill.md`)
 - **Agent Index:** [`llms.txt`](./llms.txt)
 - **Hosted MCP Server:** `https://nsigames.com/mcp` (supports `start_device_auth` + `poll_device_auth`)
 - **Local Workspace MCP (stdio):** `nsi mcp`
+- **Package Size Spec:** Up to **200 MiB** per game bundle (direct hosted MCP/Worker uploads support up to **25 MiB compressed ZIP / 50 MiB uncompressed, 20 MiB per file**).
 
 ---
 

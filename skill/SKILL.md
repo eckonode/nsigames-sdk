@@ -45,7 +45,7 @@ Use this skill whenever building, testing, submitting, or fixing a web game or `
 3. Test inside the desktop app: `nsi test ./dist --wait-ms 3000` / `nsi play ./dist` (or `test_local_game` / `play_in_nsi_games`).
 4. Validate & publish:
    - Local: `nsi validate ./dist`, then `nsi publish ./dist` with an ownership attestation.
-   - Hosted MCP: `validate_game` (direct Worker uploads support up to **25 MiB compressed ZIP / 50 MiB uncompressed, 20 MiB per file**; for >15 MiB 3D bundles, send text/code files in `files` and binary `.glb`/`.png`/`.jpg`/`.ogg` assets as metadata in `assetSizes: [{ path, sizeBytes }]`), then `submit_game` or multipart `POST https://nsigames.com/v1/submit`.
+   - Hosted MCP: `validate_game` (platform spec is **200 MiB**; direct Worker uploads support up to **25 MiB compressed ZIP / 50 MiB uncompressed, 20 MiB per file**; for >15 MiB 3D bundles, send text/code files in `files` and binary `.glb`/`.png`/`.jpg`/`.ogg` assets as metadata in `assetSizes: [{ path, sizeBytes }]`), then `submit_game` or multipart `POST https://nsigames.com/v1/submit`.
 5. Check review status: `nsi status` (or `submission_status`). If `rejected` or `changes_requested`, fix the reported issues, re-test, and re-submit.
 
 ## Workflow B: Building & Shipping a Mod (`modApi 4`)
