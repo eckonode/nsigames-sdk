@@ -1,0 +1,27 @@
+# NSI Games SDK
+
+> Public TypeScript definitions, manifest & modApi 4 schemas, AI Creator Skill, and starter templates for NSI Games (https://nsigames.com).
+
+## Agent Entrypoints
+- Public SDK & Skill Repo (GitHub): https://github.com/eckonode/nsigames-sdk
+- Creator & Modder Skill (raw GitHub): https://raw.githubusercontent.com/eckonode/nsigames-sdk/main/skill/SKILL.md
+- Hosted Streamable HTTP MCP (games & mods): https://nsigames.com/mcp
+- Hosted Workshop MCP: https://nsigames.com/v1/workshop/mcp
+- Creator & AI Tools Hub: https://nsigames.com/tools
+- Creator & Modder Skill (platform): https://nsigames.com/skill.md
+
+## Hosted MCP Auth (No Windows CLI Required)
+1. Call `start_device_auth` on `https://nsigames.com/mcp` (send a descriptive `User-Agent`, e.g. `NSIGames-MCP-Client/1.0`, for scripted HTTP clients).
+2. Open `verificationUrl` (`https://nsigames.com/join?device=...`), redeem a creator invite if new, and approve.
+3. Call `poll_device_auth` with `deviceCode` to obtain `accessToken`, then pass `Authorization: Bearer <accessToken>` on `get_app_install_info`, `submit_game`, `submit_mod`, `list_my_submissions`, and `submission_status`.
+
+## CLI Quickstart (Built into Windows app, zero Node.js required for ./dist)
+- Authenticate: nsi login
+- Test inside desktop app: nsi test ./dist [--screenshot ./preview.png] | nsi play ./dist [--mod ./my-mod] [--open-in-app]
+- Open visible preview via desktop app: nsi stage ./dist --open
+- Stop background preview player: nsi stop [<game-id>] [--all]
+- Validate: nsi validate ./dist
+- Submit for human review: nsi publish ./dist
+- Check status & rejection reasons: nsi status
+- Read player diagnostics: nsi diagnostics
+- Start local workspace MCP: nsi mcp

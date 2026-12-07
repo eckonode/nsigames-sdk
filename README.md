@@ -39,8 +39,9 @@ nsi publish ./templates/mod-api-4-starter
 
 ### 2. Build With AI Agents (MCP + `/skill.md`)
 
-- **Creator Skill:** [`skill/SKILL.md`](./skill/SKILL.md) (also hosted live at `https://nsigames.com/skill.md`)
-- **Hosted MCP Server:** `https://nsigames.com/mcp`
+- **Creator Skill:** [`skill/SKILL.md`](./skill/SKILL.md) (raw GitHub: `https://raw.githubusercontent.com/eckonode/nsigames-sdk/main/skill/SKILL.md`, also on `https://nsigames.com/skill.md`)
+- **Agent Index:** [`llms.txt`](./llms.txt)
+- **Hosted MCP Server:** `https://nsigames.com/mcp` (supports `start_device_auth` + `poll_device_auth`)
 - **Local Workspace MCP (stdio):** `nsi mcp`
 
 ---
